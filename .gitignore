@@ -1,0 +1,7 @@
+# eski/ — arşivlenmiş önceki sürüm; yeni operatör akışı bu dosyaları kullanmaz.
+eski/
+
+# yerel / geçici dosyalar
+.DS_Store
+Thumbs.db
+*.log
