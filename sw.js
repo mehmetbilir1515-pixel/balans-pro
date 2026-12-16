@@ -1,5 +1,7 @@
-/* Balans Pro — çevrimdışı uygulama kabuğu */
-var CACHE = 'balanspro-v2';
+/* Balans Pro — çevrimdışı uygulama kabuğu
+   Strateji: ağ öncelikli, çevrimdışıyken önbellekten.
+   Böylece yeni sürüm yayınlandığında eski dosya takılı kalmaz. */
+var CACHE = 'balanspro-v3';
 var ASSETS = [
   './',
   './index.html',
@@ -38,26 +40,18 @@ self.addEventListener('fetch', function (event) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req).catch(function () {
-        return caches.match('./index.html').then(function (hit) {
-          return hit || caches.match('./');
-        });
-      })
-    );
-    return;
-  }
-
   event.respondWith(
-    caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res && res.status === 200 && res.type === 'basic') {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
-        }
-        return res;
+    fetch(req).then(function (res) {
+      if (res && res.status === 200 && res.type === 'basic') {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) {
+        if (hit) return hit;
+        if (req.mode === 'navigate') return caches.match('./index.html');
+        return undefined;
       });
     })
   );
