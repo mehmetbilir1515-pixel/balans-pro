@@ -5,6 +5,9 @@ CAB920 ekranları esas alınarak hazırlanmış, tarayıcıda çalışan iki dü
 balans aracı. Türkçe arayüz; kurulum, sunucu ve internet bağlantısı gerektirmez.
 Arayüz **RAL 5004 (siyah mavi) + RAL 1003 (sinyal sarısı)** renkleriyle tasarlanmıştır.
 
+**Yayın:** https://mehmetbilir1515-pixel.github.io/balans-pro/  
+**Depo:** https://github.com/mehmetbilir1515-pixel/balans-pro
+
 > **İki düzeltme ağırlığı:** Dinamik balansta her zaman **iki ağırlık** takılır —
 > biri **A yatağı** düzlemine, biri **B yatağı** düzlemine. Uygulama ağırlıkları
 > **gram (g)**, açıları **derece (°)** olarak verir. Bu iki kart, CAB920 ekranındaki
