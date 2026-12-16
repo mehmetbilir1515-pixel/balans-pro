@@ -1,7 +1,7 @@
 /* Balans Pro — çevrimdışı uygulama kabuğu
    Strateji: ağ öncelikli, çevrimdışıyken önbellekten.
    Böylece yeni sürüm yayınlandığında eski dosya takılı kalmaz. */
-var CACHE = 'balanspro-v3';
+var CACHE = 'balanspro-v4';
 var ASSETS = [
   './',
   './index.html',
@@ -41,7 +41,7 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(req).then(function (res) {
+    fetch(req, { cache: 'no-store' }).then(function (res) {
       if (res && res.status === 200 && res.type === 'basic') {
         var copy = res.clone();
         caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
