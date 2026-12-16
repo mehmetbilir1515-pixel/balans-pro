@@ -1537,7 +1537,8 @@
       '<h2>Hazırlık</h2>' +
       '<p class="muted">Tool milleri (press fit, diklik), montaj ve TRC seviyesi (&lt; 0,2 mm/m), cıvatalar, CAB ayarı (a/c yatak içinden ~%22), ölçüm ayarı (run-up, bekleme 3 s) tamamlandı.</p>' +
       '<h2>Takılan ağırlıklar (sıra ile)</h2>' +
-      '<p class="muted">Numaralar takma sırasıdır. Aynı düzlemde birden fazla satır varsa ağırlıklar toplanır. Kaynak makine dışında yapıldı.</p>' +
+      '<p class="muted">Numaralar takma sırasıdır. Aynı düzlemde birden fazla satır varsa ağırlıklar toplanır. ' +
+      (S.part === 'helezon' ? 'Kaynak makine dışında yapıldı.' : 'Ağırlıklar güvenli şekilde sabitlendi.') + '</p>' +
       '<table><thead><tr><th>#</th><th>Düzlem</th><th>Ağırlık</th><th>Açı</th><th>Yarıçap / delik</th><th>Not</th></tr></thead><tbody>' +
       (rows || '<tr><td colspan="6">Kayıt yok</td></tr>') + '</tbody></table>' +
       '<h2>Sonuç</h2>' +
