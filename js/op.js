@@ -544,7 +544,7 @@
     var isH = S.part === 'helezon';
     return '<p class="eyebrow">Düşük hız · düzeltme</p>' +
       '<h2>İki ağırlık: A ve B</h2>' +
-      '<p class="lede">Deneme ağırlıklarını sökün. Aşağıdaki <b>iki ağırlığı</b> gösterilen açılara takın: biri A yatağına, biri B yatağına. Bu iki kart, CAB920 ekranındaki <b>Correction Plane 1 / 2</b> ile aynıdır.' +
+      '<p class="lede">Deneme ağırlıklarını sökün. Aşağıdaki <b>iki ağırlığı</b> gösterilen açılara takın: biri A yatağına, biri B yatağına. Bu iki kart, CAB920 ekranındaki <b>Correction Plane 1</b> ve <b>2</b> ile aynıdır.' +
       (isH ? ' Kaynak, rotor makineden söküldükten sonra yapılır.' : '') + '</p>' +
       corrGrid(items) +
       '<table class="tbl"><thead><tr><th>Düzlem</th><th>Ağırlık</th><th>Açı</th><th>Yarıçap</th><th>Delik</th></tr></thead><tbody>' +

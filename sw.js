@@ -1,5 +1,5 @@
 /* Balans Pro — çevrimdışı uygulama kabuğu */
-var CACHE = 'balanspro-v1';
+var CACHE = 'balanspro-v2';
 var ASSETS = [
   './',
   './index.html',
